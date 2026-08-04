@@ -7,8 +7,8 @@ Obrigado pelo interesse em melhorar o Site Story Recorder.
 Voce precisa de Node.js 20 ou superior.
 
 ```bash
-git clone https://github.com/SEU_USUARIO/site-story-recorder.git
-cd site-story-recorder
+git clone https://github.com/stackobr/recorder.git
+cd recorder
 npm install
 ```
 

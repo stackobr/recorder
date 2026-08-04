@@ -25,6 +25,12 @@ Gravar a apresentacao de um site em formato vertical normalmente exige abrir o s
 
 Aqui, isso vira um comando.
 
+## Status Atual
+
+Esta e a versao **v0.1 (MVP)**: o motor de gravacao esta funcionando e e usado pela linha de comando.
+
+O instalador `.exe`, em que basta baixar, clicar e usar sem instalar mais nada, e o objetivo do projeto e esta no roadmap para a v1.0. Por enquanto, o uso exige Node.js e terminal.
+
 ## Requisitos
 
 - [Node.js](https://nodejs.org) 20 ou superior.
@@ -34,8 +40,8 @@ Nada alem disso. O Chromium e o FFmpeg sao baixados automaticamente na instalaca
 ## Instalacao
 
 ```bash
-git clone https://github.com/SEU_USUARIO/site-story-recorder.git
-cd site-story-recorder
+git clone https://github.com/stackobr/recorder.git
+cd recorder
 npm install
 ```
 
