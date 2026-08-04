@@ -1,0 +1,349 @@
+GUIA DE EXECUCAO PARA CLAUDE CODE - SITE STORY RECORDER
+
+Este documento nao e uma lista de comandos para o usuario executar manualmente.
+
+Este documento e um roteiro dividido por partes para o Claude Code desenvolver, testar, organizar e preparar o projeto para o GitHub.
+
+O usuario nao quer ficar rodando comandos manualmente. O Claude Code deve cuidar da execucao tecnica dentro do VSCode, seguindo este plano com organizacao.
+
+
+PARTE 1 - ENTENDER O PROJETO
+
+Leia todos os documentos da pasta docs antes de criar codigo.
+
+Entenda que o projeto se chama Site Story Recorder.
+
+O objetivo e criar um app/software gratuito e open source que recebe o link de um site e gera um video vertical profissional em MP4, pronto para Stories, Reels e Shorts.
+
+O video final deve ser sempre 1080 x 1920.
+
+O usuario deve poder escolher o modo de captura:
+
+Desktop.
+Mobile.
+
+Essa escolha muda apenas como o site sera aberto e gravado.
+
+Se escolher desktop, o site deve abrir como computador.
+
+Se escolher mobile, o site deve abrir como celular.
+
+Mesmo assim, a saida final continua sempre em 1080 x 1920.
+
+
+PARTE 2 - REGRAS IMPORTANTES DO PRODUTO
+
+Tudo deve rodar localmente no computador do usuario.
+
+Nao usar servicos pagos.
+
+Nao depender de processamento em nuvem.
+
+Nao exigir login.
+
+Nao alterar o visual original do site gravado.
+
+Nao aplicar dark mode no site gravado.
+
+Nao colocar glow azul, marca, filtro ou identidade visual do nosso app por cima das gravacoes.
+
+A identidade visual premium, dark, futurista e tecnologica vale apenas para:
+
+Nosso app.
+Nosso site.
+Nosso README.
+Nossa pagina no GitHub.
+Nossos materiais de apresentacao.
+
+Ela nao vale como filtro para os videos dos usuarios.
+
+
+PARTE 3 - PREPARAR A BASE DO PROJETO
+
+Crie a base do projeto usando Node.js e TypeScript.
+
+Organize o projeto de forma limpa, pensando em open source desde o inicio.
+
+Crie os arquivos de configuracao necessarios.
+
+Crie uma estrutura inicial com separacao clara entre:
+
+Entrada pela CLI.
+Automacao do navegador.
+Controle de scroll.
+Gravacao da pagina.
+Composicao do video.
+Funcoes utilitarias.
+Documentacao.
+
+Crie tambem as pastas locais para saida de video e arquivos temporarios.
+
+Garanta que videos gerados e arquivos temporarios nao sejam enviados para o GitHub.
+
+
+PARTE 4 - CRIAR A PRIMEIRA VERSAO CLI
+
+Antes de criar interface visual, desenvolva primeiro uma CLI funcional.
+
+A CLI deve receber:
+
+URL do site.
+Modo de captura, desktop ou mobile.
+Caminho de saida do video.
+Duracao opcional.
+FPS opcional.
+
+A CLI deve validar se a URL parece correta.
+
+A CLI deve validar se o modo escolhido e desktop ou mobile.
+
+Se faltar informacao obrigatoria, mostre uma mensagem simples e clara.
+
+Se algo der erro, mostre uma mensagem amigavel explicando o problema.
+
+
+PARTE 5 - IMPLEMENTAR CAPTURA COM PLAYWRIGHT
+
+Use Playwright para abrir o site automaticamente.
+
+Use Chromium como navegador inicial.
+
+Quando o modo for desktop, configure um viewport de computador.
+
+Quando o modo for mobile, configure um viewport de celular.
+
+A captura desktop deve mostrar a versao desktop real do site.
+
+A captura mobile deve mostrar a versao mobile real do site.
+
+Espere a pagina carregar antes de iniciar a gravacao.
+
+Adicione uma pequena pausa no inicio para o site estabilizar.
+
+Depois inicie o scroll suave.
+
+Ao chegar no final da pagina, adicione uma pequena pausa antes de encerrar.
+
+
+PARTE 6 - IMPLEMENTAR SCROLL SUAVE
+
+O scroll precisa parecer humano, suave e profissional.
+
+Evite movimentos bruscos.
+
+Evite pular secoes.
+
+Use uma velocidade controlada.
+
+Permita no futuro ajustar velocidade ou duracao.
+
+Garanta que animacoes ativadas por scroll tenham tempo de aparecer.
+
+O scroll deve ir do topo ate o final da pagina.
+
+
+PARTE 7 - GERAR VIDEO FINAL COM FFMPEG
+
+Use FFmpeg para gerar o video final.
+
+A saida final deve ser sempre MP4.
+
+A resolucao final deve ser sempre 1080 x 1920.
+
+O video deve preservar as cores e o visual original do site gravado.
+
+O modo desktop pode ser posicionado dentro do video vertical de forma limpa e profissional.
+
+O modo mobile pode ocupar melhor a area vertical, respeitando o layout mobile do site.
+
+Nao aplicar a identidade visual do nosso app por cima do video.
+
+Nao adicionar elementos visuais agressivos.
+
+Priorize enquadramento limpo, movimento suave e exportacao de boa qualidade.
+
+
+PARTE 8 - TESTAR O MVP
+
+Teste o projeto com sites simples.
+
+Teste o projeto com sites mais longos.
+
+Teste o projeto com sites que tenham animacoes ao rolar.
+
+Teste sempre os dois modos:
+
+Desktop.
+Mobile.
+
+Para cada teste, verifique:
+
+O video foi criado.
+O video abre normalmente.
+O video esta em 1080 x 1920.
+O modo desktop mostra layout desktop.
+O modo mobile mostra layout mobile.
+O scroll esta suave.
+O video nao corta partes importantes.
+As cores originais do site foram preservadas.
+Nao existe marca ou filtro nosso por cima da gravacao.
+
+
+PARTE 9 - ORGANIZAR DOCUMENTACAO
+
+Atualize o README para explicar o projeto de forma forte e clara.
+
+O README deve explicar:
+
+O que e o Site Story Recorder.
+Qual problema ele resolve.
+Como funciona.
+Que ele roda localmente.
+Que ele e gratuito e open source.
+Que ele gera videos em 1080 x 1920.
+Que ele permite captura desktop ou mobile.
+Quais tecnologias usa.
+Como testar o MVP.
+Qual e o roadmap.
+
+Mantenha a documentacao objetiva, bonita e facil de entender.
+
+
+PARTE 10 - ORGANIZAR O PROJETO PARA GITHUB
+
+Prepare o projeto para ser publicado no GitHub com aparencia profissional.
+
+Garanta que o repositorio tenha:
+
+README claro.
+Documentacao na pasta docs.
+Arquivo de ignorados para nao subir videos e temporarios.
+Estrutura de pastas limpa.
+Nomes de arquivos compreensiveis.
+Codigo modular.
+Mensagens de erro amigaveis.
+Roadmap.
+Licenca open source, quando o usuario escolher.
+
+O projeto deve parecer serio, premium e bem cuidado.
+
+
+PARTE 11 - COMMITS E HISTORICO
+
+Organize os commits por etapas.
+
+Nao misture tudo em um unico commit gigante se for possivel separar.
+
+Crie commits para:
+
+Planejamento e documentacao inicial.
+Configuracao do projeto.
+CLI inicial.
+Captura com Playwright.
+Scroll suave.
+Modo desktop e mobile.
+Composicao de video com FFmpeg.
+Testes e melhorias.
+Documentacao final para GitHub.
+
+Use mensagens de commit claras e profissionais.
+
+
+PARTE 12 - PREPARAR PUBLICACAO NO GITHUB
+
+Quando o MVP estiver funcionando, prepare o repositorio para subir ao GitHub.
+
+Antes de subir, revise:
+
+Se nao existem videos grandes no projeto.
+Se nao existem arquivos temporarios.
+Se nao existem dados sensiveis.
+Se o README esta bom.
+Se a documentacao esta atualizada.
+Se desktop e mobile funcionam.
+Se a saida final continua sempre 1080 x 1920.
+
+Depois, crie o repositorio no GitHub com um nome simples e facil de encontrar.
+
+Nome recomendado:
+
+site-story-recorder
+
+Configure a branch principal como main.
+
+Suba o projeto para o GitHub.
+
+
+PARTE 13 - PREPARAR PRIMEIRA RELEASE
+
+Depois que o MVP estiver estavel, prepare a primeira release.
+
+A primeira release pode ser chamada:
+
+v0.1.0 - First MVP
+
+Na descricao da release, explique:
+
+O que ja funciona.
+Como o usuario testa.
+Quais sao as limitacoes conhecidas.
+Quais serao os proximos passos.
+
+Nao prometa app desktop completo se ainda existir apenas CLI.
+
+Explique com honestidade que a interface desktop e o instalador EXE fazem parte das proximas etapas.
+
+
+PARTE 14 - PROXIMA ETAPA APOS O MVP
+
+Depois que o motor principal estiver funcionando, comece a interface desktop.
+
+A interface desktop deve permitir:
+
+Inserir URL principal.
+Adicionar URLs secundarias.
+Escolher desktop ou mobile.
+Escolher pasta de saida.
+Escolher velocidade ou duracao.
+Escolher FPS.
+Gerar video.
+Ver progresso.
+Abrir pasta final.
+
+Somente depois da interface estar boa, preparar o instalador EXE.
+
+
+PARTE 15 - REGRA DE OURO
+
+Nao comece pelo visual do app.
+
+Primeiro faca o motor funcionar:
+
+Receber URL.
+Escolher desktop ou mobile.
+Abrir site automaticamente.
+Fazer scroll suave.
+Gravar.
+Exportar MP4 em 1080 x 1920.
+
+Depois que esse motor estiver confiavel, criar a interface desktop sera muito mais facil.
+
+
+PARTE 16 - PROMPT FINAL DE REVISAO PARA CLAUDE CODE
+
+Quando tudo estiver implementado, revise o projeto inteiro como se fosse um software open source publico.
+
+Procure:
+
+Bugs.
+Arquivos desorganizados.
+Nomes ruins.
+Tratamento de erro fraco.
+Documentacao confusa.
+Comportamentos incompletos.
+Problemas no modo desktop.
+Problemas no modo mobile.
+Problemas na exportacao 1080 x 1920.
+Risco de subir arquivos pesados para o GitHub.
+
+Depois entregue uma lista objetiva do que foi corrigido e do que ainda pode melhorar.
