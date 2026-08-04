@@ -1,0 +1,46 @@
+{
+  "name": "site-story-recorder",
+  "version": "0.1.0",
+  "description": "Transforme o link de um site em um video vertical 1080x1920 pronto para Stories, Reels e Shorts. Local, gratuito e open source.",
+  "license": "MIT",
+  "author": "Stacko",
+  "type": "module",
+  "main": "dist/cli.js",
+  "bin": {
+    "site-recorder": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "record": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "start": "node dist/cli.js",
+    "postinstall": "playwright install chromium"
+  },
+  "keywords": [
+    "screen-recorder",
+    "website-recorder",
+    "playwright",
+    "ffmpeg",
+    "vertical-video",
+    "stories",
+    "reels",
+    "shorts",
+    "open-source",
+    "typescript",
+    "automation"
+  ],
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "ffprobe-static": "^3.1.0",
+    "playwright": "^1.49.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

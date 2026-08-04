@@ -1,0 +1,38 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+
+# Variaveis de ambiente
+.env
+.env.local
+
+# Saida de video e arquivos temporarios
+output/*
+tmp/*
+
+# Arquivos de midia (nunca subir para o GitHub)
+*.mp4
+*.webm
+*.mov
+*.mkv
+*.avi
+*.gif
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Manter as pastas locais no repositorio
+!output/.gitkeep
+!tmp/.gitkeep
