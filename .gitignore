@@ -3,6 +3,8 @@ node_modules/
 
 # Build
 dist/
+release/
+build-browsers/
 
 # Variaveis de ambiente
 .env
@@ -28,10 +30,15 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 
-# Editores
+# Editores e ferramentas
 .vscode/*
 !.vscode/extensions.json
 .idea/
+.claude/
+docs/
+
+# Logo gerada para a interface: sai de assets/logo.png via "npm run icons"
+src/desktop/ui/logo.png
 
 # Manter as pastas locais no repositorio
 !output/.gitkeep

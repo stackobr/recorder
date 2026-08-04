@@ -1,15 +1,30 @@
 #!/usr/bin/env node
-import path from 'node:path';
 import { parseArgsAsync, HELP_TEXT } from './cliOptions.js';
-import { recordPage } from './recorder/recordPage.js';
-import { composeVertical } from './video/composeVertical.js';
-import { assertFfmpegAvailable, probeVideo } from './video/ffmpeg.js';
-import { OUTPUT_HEIGHT, OUTPUT_WIDTH } from './types.js';
+import { record } from './record.js';
+import type { ProgressEvent } from './progress.js';
 import { AppError, describeError } from './utils/errors.js';
-import { createTempDir, removeTempDir } from './utils/paths.js';
 import * as log from './utils/logger.js';
 
-/** Executa o fluxo completo: capturar o site e exportar o MP4 vertical. */
+/** Mostra o progresso do motor no terminal. */
+function reportToTerminal(event: ProgressEvent): void {
+  // A etapa de scroll emite eventos a cada meio segundo para a barra da
+  // interface grafica; no terminal isso viraria spam, entao e ignorada.
+  if (event.stage === 'scrolling' && event.detail?.endsWith('restantes')) {
+    return;
+  }
+
+  if (event.stage === 'done') {
+    log.blank();
+    log.success(event.message);
+    if (event.detail) log.info(event.detail);
+    return;
+  }
+
+  log.step(event.message);
+  if (event.detail) log.info(event.detail);
+}
+
+/** Executa o fluxo completo a partir dos argumentos da linha de comando. */
 async function main(argv: string[]): Promise<void> {
   const parsed = await parseArgsAsync(argv);
 
@@ -26,43 +41,9 @@ async function main(argv: string[]): Promise<void> {
   log.info(`Saida:  ${options.output}`);
   log.blank();
 
-  // Falha cedo se o FFmpeg nao existir, antes de gastar tempo gravando.
-  await assertFfmpegAvailable();
+  const result = await record(options, reportToTerminal);
 
-  const tempDir = await createTempDir();
-
-  try {
-    const capture = await recordPage(options, tempDir);
-
-    log.step('Montando o video vertical 1080x1920...');
-    await composeVertical({
-      inputPath: capture.videoPath,
-      outputPath: options.output,
-      mode: options.mode,
-      fps: options.fps,
-      background: options.background,
-    });
-
-    // Confirma que a saida realmente ficou no formato prometido.
-    const finalInfo = await probeVideo(options.output);
-    if (finalInfo.width !== OUTPUT_WIDTH || finalInfo.height !== OUTPUT_HEIGHT) {
-      log.warn(
-        `O video final ficou em ${finalInfo.width}x${finalInfo.height}, ` +
-          `e nao em ${OUTPUT_WIDTH}x${OUTPUT_HEIGHT}.`,
-      );
-    }
-
-    log.blank();
-    log.success(`Video pronto: ${options.output}`);
-    log.info(`${finalInfo.width}x${finalInfo.height} | ${finalInfo.duration.toFixed(1)}s | ${options.fps} fps`);
-    log.info(`Pasta: ${path.dirname(options.output)}`);
-  } finally {
-    if (options.keepTemp) {
-      log.info(`Arquivos temporarios mantidos em: ${tempDir}`);
-    } else {
-      await removeTempDir(tempDir);
-    }
-  }
+  log.info(`Pasta: ${result.folder}`);
 }
 
 main(process.argv.slice(2)).catch((error: unknown) => {

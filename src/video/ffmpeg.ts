@@ -3,6 +3,7 @@ import ffmpegStatic from 'ffmpeg-static';
 import ffprobeStatic from 'ffprobe-static';
 import { AppError, describeError } from '../utils/errors.js';
 import { pathExists } from '../utils/paths.js';
+import { resolveBinary } from '../utils/runtimePaths.js';
 
 /**
  * Caminho do binario do FFmpeg.
@@ -12,15 +13,15 @@ import { pathExists } from '../utils/paths.js';
  * o `ffmpeg` do PATH do sistema.
  */
 export function resolveFfmpegPath(): string {
-  const bundled = ffmpegStatic as unknown as string | null;
-  if (bundled && pathExists(bundled)) return bundled;
+  const bundled = resolveBinary(ffmpegStatic as unknown as string | null);
+  if (bundled) return bundled;
   return 'ffmpeg';
 }
 
 /** Caminho do binario do FFprobe, seguindo a mesma logica do FFmpeg. */
 export function resolveFfprobePath(): string {
-  const bundled = ffprobeStatic.path;
-  if (bundled && pathExists(bundled)) return bundled;
+  const bundled = resolveBinary(ffprobeStatic.path);
+  if (bundled) return bundled;
   return 'ffprobe';
 }
 

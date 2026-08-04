@@ -1,15 +1,28 @@
 import { OUTPUT_HEIGHT, OUTPUT_WIDTH, type CaptureMode } from '../types.js';
-import { probeVideo, runFfmpeg } from './ffmpeg.js';
-import * as log from '../utils/logger.js';
+import { runFfmpeg } from './ffmpeg.js';
 
 export interface ComposeOptions {
-  /** Caminho do video bruto gerado pelo Playwright (.webm). */
-  inputPath: string;
+  /**
+   * Sequencia de quadros capturados, no padrao aceito pelo FFmpeg
+   * (por exemplo `.../frame-%06d.jpg`).
+   */
+  framesPattern: string;
+  /** Largura de cada quadro capturado, em pixels. */
+  sourceWidth: number;
+  /** Altura de cada quadro capturado, em pixels. */
+  sourceHeight: number;
   /** Caminho do MP4 final. */
   outputPath: string;
   /** Modo de captura, que define o enquadramento dentro do video vertical. */
   mode: CaptureMode;
-  /** Frames por segundo do video final. */
+  /**
+   * Taxa em que os quadros foram capturados.
+   *
+   * O navegador entrega quadros conforme desenha, entao esta taxa raramente
+   * e redonda. Informa-la faz o video ter a duracao certa.
+   */
+  inputFps: number;
+  /** Frames por segundo do arquivo final. */
   fps: number;
   /** Cor de fundo das margens. */
   background: string;
@@ -64,43 +77,79 @@ export function calculateScaledSize(
  * marca ou identidade visual do app sobre a gravacao do usuario.
  */
 export async function composeVertical(options: ComposeOptions): Promise<void> {
-  const { inputPath, outputPath, mode, fps, background } = options;
+  const { framesPattern, sourceWidth, sourceHeight, outputPath, inputFps, fps, background } =
+    options;
 
-  const info = await probeVideo(inputPath);
-  const scaled = calculateScaledSize(info.width, info.height);
-
-  log.info(`Captura bruta: ${info.width}x${info.height} (${info.duration.toFixed(1)}s)`);
-  log.info(`Enquadramento final: ${scaled.width}x${scaled.height} em ${OUTPUT_WIDTH}x${OUTPUT_HEIGHT}`);
+  const scaled = calculateScaledSize(sourceWidth, sourceHeight);
 
   // Filtro de video:
   //   scale  -> redimensiona preservando proporcao, com algoritmo de alta qualidade
   //   pad    -> centraliza sobre o canvas 1080x1920 preenchendo o resto com o fundo
-  //   fps    -> normaliza a taxa de quadros
   //   format -> yuv420p garante compatibilidade com players e redes sociais
   const filter = [
     `scale=${scaled.width}:${scaled.height}:flags=lanczos`,
     `pad=${OUTPUT_WIDTH}:${OUTPUT_HEIGHT}:(ow-iw)/2:(oh-ih)/2:color=${background}`,
+    // Normaliza para a taxa final, interpolando a partir da taxa capturada.
     `fps=${fps}`,
     'format=yuv420p',
   ].join(',');
 
   const args = [
     '-y',
+    /*
+     * Le a sequencia de quadros capturados.
+     *
+     * Cada arquivo e um quadro do video, e a taxa informada aqui define o
+     * ritmo: como o movimento foi calculado quadro a quadro na captura, o
+     * resultado sai perfeitamente regular.
+     */
+    '-framerate',
+    inputFps.toFixed(4),
     '-i',
-    inputPath,
+    framesPattern,
     '-vf',
     filter,
     '-c:v',
     'libx264',
+    /*
+     * Qualidade de apresentacao.
+     *
+     * `slow` analisa melhor cada quadro e rende mais qualidade no mesmo
+     * tamanho de arquivo. CRF 17 e praticamente sem perda visual: textos
+     * pequenos e bordas finas de interface, que sao o conteudo tipico
+     * destes videos, nao ganham o borrao tipico da compressao.
+     */
+    /*
+     * `veryslow` analisa cada quadro com o maximo de cuidado, e CRF 14 e
+     * qualidade visualmente sem perda: nem textos pequenos nem bordas finas
+     * de interface ganham o borrao tipico da compressao.
+     */
     '-preset',
-    'medium',
+    'veryslow',
     '-crf',
-    '20',
+    '14',
+    // Otimiza a compressao para conteudo de tela, com areas chapadas e
+    // bordas nitidas, em vez de cena filmada.
+    '-tune',
+    'stillimage',
     // Melhora a compatibilidade com players de redes sociais.
     '-profile:v',
     'high',
     '-level',
-    '4.1',
+    '4.2',
+    /*
+     * Marca o espaco de cor como BT.709, o padrao de video HD.
+     *
+     * Sem essa marcacao, players e redes sociais adivinham a interpretacao
+     * das cores e o video pode aparecer lavado ou saturado demais, diferente
+     * do site original.
+     */
+    '-colorspace',
+    'bt709',
+    '-color_primaries',
+    'bt709',
+    '-color_trc',
+    'bt709',
     // Permite que o video comece a tocar antes do download completo.
     '-movflags',
     '+faststart',

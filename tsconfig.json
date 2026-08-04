@@ -2,8 +2,13 @@
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM"],
-    "module": "NodeNext",
-    "moduleResolution": "NodeNext",
+    /*
+     * O app desktop e compilado para CommonJS porque o Electron carrega o
+     * processo principal como CommonJS: imports ESM nomeados de 'electron'
+     * falham em tempo de execucao.
+     */
+    "module": "CommonJS",
+    "moduleResolution": "Node10",
     "rootDir": "src",
     "outDir": "dist",
     "strict": true,

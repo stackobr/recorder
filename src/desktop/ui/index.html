@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:;"
+    />
+    <title>Recorder</title>
+    <link rel="icon" type="image/png" href="logo.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="brand">
+        <img class="brand-mark" src="logo.png" alt="" width="34" height="34" />
+        <div>
+          <h1 class="brand-name">Recorder</h1>
+          <p class="brand-tagline">Transforma qualquer link de site em videos profissionais</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- Formulario -->
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title" class="sr-only">Configuracao da gravacao</h2>
+
+        <div class="field">
+          <label class="label" for="url">Link do site</label>
+          <input
+            class="input"
+            id="url"
+            type="text"
+            placeholder="https://seusite.com"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="field">
+          <span class="label">Modo de captura</span>
+          <div class="segmented" role="radiogroup" aria-label="Modo de captura">
+            <button class="segment is-active" type="button" role="radio" aria-checked="true" data-mode="desktop">
+              <span class="segment-title">Desktop</span>
+              <span class="segment-hint">Layout de computador</span>
+            </button>
+            <button class="segment" type="button" role="radio" aria-checked="false" data-mode="mobile">
+              <span class="segment-title">Mobile</span>
+              <span class="segment-hint">Layout de celular</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="label" for="folder">Pasta onde salvar</label>
+          <div class="row">
+            <input class="input input-grow" id="folder" type="text" readonly />
+            <button class="button button-ghost" type="button" id="choose-folder">Escolher</button>
+          </div>
+        </div>
+
+        <button class="button button-primary" type="button" id="generate">Gerar video</button>
+      </section>
+
+      <!-- Status -->
+      <section class="panel panel-status" aria-live="polite">
+        <div class="status" id="status">
+          <div class="status-idle" id="status-idle">
+            <p class="status-text">Pronto para gravar.</p>
+            <p class="status-hint">
+              Cole o link, escolha o modo e clique em Gerar video. A saida e sempre MP4 em 1080 x 1920.
+            </p>
+          </div>
+
+          <div class="status-active is-hidden" id="status-active">
+            <div class="progress-head">
+              <span class="pulse" aria-hidden="true"></span>
+              <p class="status-text" id="progress-message">Preparando...</p>
+              <span class="progress-percent" id="progress-percent">0%</span>
+            </div>
+            <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <p class="status-hint" id="progress-detail"></p>
+
+            <!-- Etapas do processo, para o usuario saber onde esta -->
+            <ol class="steps" id="steps">
+              <li class="step" data-step="opening">Abrindo o site</li>
+              <li class="step" data-step="waiting">Carregando tudo</li>
+              <li class="step" data-step="scrolling">Gravando</li>
+              <li class="step" data-step="composing">Montando o video</li>
+            </ol>
+          </div>
+
+          <div class="status-done is-hidden" id="status-done">
+            <p class="status-text status-success" id="done-message">Video pronto.</p>
+            <p class="status-hint" id="done-detail"></p>
+            <div class="row row-actions">
+              <button class="button button-ghost" type="button" id="open-file">Abrir video</button>
+              <button class="button button-ghost" type="button" id="open-folder">Abrir pasta</button>
+            </div>
+          </div>
+
+          <div class="status-error is-hidden" id="status-error">
+            <p class="status-text status-fail" id="error-message"></p>
+            <p class="status-hint" id="error-hint"></p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

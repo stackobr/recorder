@@ -4,8 +4,7 @@
   "description": "Transforme o link de um site em um video vertical 1080x1920 pronto para Stories, Reels e Shorts. Local, gratuito e open source.",
   "license": "MIT",
   "author": "Stacko",
-  "type": "module",
-  "main": "dist/cli.js",
+  "main": "dist/desktop/main.js",
   "bin": {
     "site-recorder": "dist/cli.js"
   },
@@ -16,8 +15,11 @@
     "dev": "tsx src/cli.ts",
     "record": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit",
-    "build": "tsc",
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "icons": "node scripts/build-icons.mjs",
     "start": "node dist/cli.js",
+    "app": "npm run build && node scripts/start-app.mjs",
+    "dist": "npm run build && node scripts/bundle-browser.mjs && electron-builder",
     "postinstall": "playwright install chromium"
   },
   "keywords": [
@@ -31,8 +33,48 @@
     "shorts",
     "open-source",
     "typescript",
-    "automation"
+    "automation",
+    "electron"
   ],
+  "build": {
+    "appId": "com.stacko.sitestoryrecorder",
+    "productName": "Recorder",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "assets/icon.ico",
+      "assets/icon.png",
+      "package.json",
+      "node_modules/**/*"
+    ],
+    "asarUnpack": [
+      "node_modules/ffmpeg-static/**",
+      "node_modules/ffprobe-static/**"
+    ],
+    "extraResources": [
+      {
+        "from": "build-browsers",
+        "to": "browsers"
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Recorder",
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico",
+      "artifactName": "Recorder-Setup-${version}.${ext}"
+    }
+  },
   "dependencies": {
     "ffmpeg-static": "^5.2.0",
     "ffprobe-static": "^3.1.0",
@@ -40,6 +82,10 @@
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
+    "electron": "^43.2.0",
+    "electron-builder": "^26.15.3",
+    "png-to-ico": "^3.0.2",
+    "sharp": "^0.35.3",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0"
   }
